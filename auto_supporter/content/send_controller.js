@@ -211,6 +211,11 @@ function checkForTriggerMessage() {
     const newMessages = allMessages.slice(lastMessageCount);
     lastMessageCount = allMessages.length;
 
+    if (newMessages.length < 5) {
+        console.log("10秒內訊息不足5則，跳過偵測");
+        return;
+    }
+
     let foundMatch = 0;
 
     newMessages.forEach((messageElement) => {
